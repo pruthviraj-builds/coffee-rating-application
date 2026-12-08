@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Filter Kaapi",
+    "description": "South Indian coffee with chicory, brewed in a steel filter and mixed with hot milk.",
+    "icon": "/static/icons/filter-kaapi.svg"
+  },
+  {
+    "name": "Espresso",
+    "description": "A small, strong shot made by pushing hot water through finely ground coffee.",
+    "icon": "/static/icons/espresso.svg"
+  },
+  {
+    "name": "Cappuccino",
+    "description": "Espresso with steamed milk and a thick layer of milk foam.",
+    "icon": "/static/icons/cappuccino.svg"
+  },
+  {
+    "name": "Cold Brew",
+    "description": "Coffee steeped in cold water for many hours: smooth and less bitter.",
+    "icon": "/static/icons/cold-brew.svg"
+  },
+  {
+    "name": "Cafe Mocha",
+    "description": "Espresso, chocolate and steamed milk.",
+    "icon": "/static/icons/cafe-mocha.svg"
+  },
+  {
+    "name": "Iced Latte",
+    "description": "Espresso and cold milk over ice.",
+    "icon": "/static/icons/iced-latte.svg"
+  }
+]
