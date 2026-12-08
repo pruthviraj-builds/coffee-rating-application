@@ -59,8 +59,6 @@ PASS  the votes are the same after the restart
 2 passed, 0 failed
 ```
 
-I also ran `python check_votes.py --votes 300` (all 300 concurrent votes counted with 0 failures) and verified the UI in a real browser (clicking rapidly, sorting updates, `Leader` badge/highlight, reload persistence, and zero console/network errors).
-
 ## Project structure
 ```text
 app.py            Flask server, SQLite initialization, and API routes
@@ -77,10 +75,10 @@ static/
 ```
 
 ## What I learned
-- Performing a read-modify-write (`SELECT` then `UPDATE`) in Python drops concurrent votes under parallel requests; using a single atomic SQL statement (`UPDATE items SET votes = votes + 1 WHERE id = ?`) serializes updates inside SQLite so no votes are lost.
-- Checking `cursor.rowcount == 0` right after the `UPDATE` cleanly detects missing item IDs and returns `404` without an extra existence query.
-- Updating UI state strictly from the server's JSON response (and guarding against out-of-order responses during rapid clicking) ensures the page always reflects the true persisted count.
-- Enabling SQLite WAL mode alongside a `timeout=10` busy handler keeps concurrent reads and writes responsive while surviving server restarts cleanly.
+- Reading a vote count, adding 1 in Python, and writing it back loses votes when two requests run at the same time; running `UPDATE items SET votes = votes + 1 WHERE id = ?` in SQLite keeps every vote.
+- Checking `cursor.rowcount == 0` right after the `UPDATE` detects missing item IDs so the API can return `404` without an extra query.
+- Updating the page from the server's JSON reply instead of counting clicks in JavaScript keeps the UI matched to the real database count.
+- Votes stay saved across server restarts because each committed vote is stored in the `coffee.db` SQLite file on disk (with `timeout=10` and WAL mode helping concurrent requests wait cleanly instead of failing with lock errors).
 
 ## Credits
 - Starter template, database seed schema, `check_votes.py`, coffee descriptions (`coffees.json`), and SVG coffee cup icons (`static/icons/`) provided by VirtualWorks Full Stack Development internship (Task 3).
